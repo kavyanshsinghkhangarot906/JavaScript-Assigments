@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>JavaScript Lab | Assignment Portal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #080b18;
+  --card: #11172a;
+  --text: #f4f6ff;
+  --muted: #929bb5;
+  --accent: #7968ff;
+  --border: rgba(255,255,255,.09);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 10%,rgba(91,67,255,.18),transparent 38%),
+    radial-gradient(ellipse at 90% 45%,rgba(0,177,255,.10),transparent 35%);
+}
+
+a { color:inherit; text-decoration:none; }
+
+.navbar {
+  height:76px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:rgba(8,11,24,.82);
+  backdrop-filter:blur(18px);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:"Space Grotesk";
+  font-size:19px;
+  font-weight:700;
+}
+
+.logo-icon {
+  width:39px;
+  height:39px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#7968ff,#24b8ff);
+  font-size:19px;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:30px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.nav-links a:hover { color:white; }
+
+.nav-btn {
+  padding:11px 19px;
+  border-radius:10px;
+  background:var(--accent);
+  color:white;
+  font-weight:600;
+}
+
+.hero {
+  max-width:1150px;
+  margin:auto;
+  padding:105px 25px 75px;
+  text-align:center;
+}
+
+.tag {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid rgba(121,104,255,.35);
+  background:rgba(121,104,255,.10);
+  color:#b9adff;
+  padding:9px 16px;
+  border-radius:30px;
+  font-size:12px;
+  margin-bottom:28px;
+}
+
+.tag span {
+  width:7px;
+  height:7px;
+  background:#63e6ad;
+  border-radius:50%;
+}
+
+.hero h1 {
+  font-family:"Space Grotesk";
+  font-size:clamp(39px,7vw,76px);
+  line-height:1.12;
+  letter-spacing:-3px;
+  font-weight:700;
+}
+
+.gradient {
+  background:linear-gradient(90deg,#9b87ff,#47c5ff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.8;
+  max-width:620px;
+  margin:23px auto 30px;
+}
+
+.hero-buttons {
+  display:flex;
+  justify-content:center;
+  gap:13px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  padding:14px 23px;
+  border-radius:11px;
+  font-size:13px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.btn-primary {
+  background:linear-gradient(120deg,#7968ff,#467fff);
+  box-shadow:0 8px 30px rgba(110,90,255,.25);
+}
+
+.btn-secondary {
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.04);
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(90,90,255,.2);
+}
+
+.stats {
+  max-width:850px;
+  margin:55px auto 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.025);
+  border-radius:18px;
+  padding:25px 10px;
+}
+
+.stat h2 {
+  font-family:"Space Grotesk";
+  font-size:29px;
+  margin-bottom:7px;
+}
+
+.stat p {
+  font-size:11px;
+  margin:0;
+  color:var(--muted);
+}
+
+.section {
+  max-width:1150px;
+  margin:auto;
+  padding:55px 25px 90px;
+}
+
+.section-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:28px;
+}
+
+.section-label {
+  color:#9a8cff;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.section h2 {
+  font-family:"Space Grotesk";
+  font-size:32px;
+}
+
+.section-desc {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:9px;
+}
+
+.search-box {
+  width:min(100%,280px);
+  padding:13px 16px;
+  background:#11172a;
+  border:1px solid var(--border);
+  border-radius:11px;
+  color:white;
+  outline:none;
+  font-size:13px;
+}
+
+.search-box:focus { border-color:#7968ff; }
+
+.toolbar {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.filter {
+  padding:9px 16px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:12px;
+}
+
+.filter.active,.filter:hover {
+  color:white;
+  background:rgba(121,104,255,.18);
+  border-color:#7968ff;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.assignment {
+  background:linear-gradient(145deg,#151d34,#101526);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:23px;
+  min-height:200px;
+  position:relative;
+  overflow:hidden;
+  transition:.3s;
+  display:flex;
+  flex-direction:column;
+}
+
+.assignment:hover {
+  transform:translateY(-6px);
+  border-color:rgba(132,112,255,.6);
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.assignment::after {
+  content:"";
+  position:absolute;
+  width:100px;
+  height:100px;
+  right:-45px;
+  top:-45px;
+  background:rgba(121,104,255,.13);
+  filter:blur(30px);
+  border-radius:50%;
+}
+
+.card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:23px;
+}
+
+.number {
+  font-size:12px;
+  color:#b7aaff;
+  background:rgba(121,104,255,.14);
+  padding:8px 11px;
+  border-radius:8px;
+  font-weight:700;
+}
+
+.status {
+  font-size:10px;
+  color:#69dba9;
+}
+
+.assignment h3 {
+  font-family:"Space Grotesk";
+  font-size:17px;
+  margin-bottom:9px;
+}
+
+.assignment p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+.card-bottom {
+  margin-top:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.open-link {
+  color:#a99aff;
+  font-size:12px;
+  font-weight:700;
+}
+
+.open-link:hover { color:white; }
+
+.mark-btn {
+  border:1px solid var(--border);
+  color:var(--muted);
+  background:transparent;
+  padding:7px 10px;
+  border-radius:8px;
+  font-size:10px;
+  cursor:pointer;
+}
+
+.mark-btn.done {
+  background:rgba(40,200,130,.12);
+  color:#65e5a6;
+  border-color:rgba(40,200,130,.3);
+}
+
+.progress-panel {
+  margin-top:35px;
+  background:#11172a;
+  border:1px solid var(--border);
+  padding:23px;
+  border-radius:15px;
+}
+
+.progress-head {
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  margin-bottom:14px;
+}
+
+.progress-head span:last-child { color:#a99aff; }
+
+.progress-track {
+  height:8px;
+  border-radius:10px;
+  background:#252d43;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#7968ff,#36c6ff);
+  border-radius:10px;
+  transition:width .4s;
+}
+
+.cta {
+  max-width:1100px;
+  margin:0 auto 80px;
+  padding:45px 25px;
+  text-align:center;
+  border-radius:20px;
+  border:1px solid rgba(121,104,255,.22);
+  background:linear-gradient(120deg,rgba(121,104,255,.15),rgba(0,170,255,.07));
+}
+
+.cta h2 {
+  font-family:"Space Grotesk";
+  font-size:28px;
+  margin-bottom:12px;
+}
+
+.cta p {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:23px;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:28px 7%;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:11px;
+}
+
+footer strong { color:white; }
+
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  padding:50px;
+  color:var(--muted);
+  display:none;
+}
+
+@media(max-width:850px) {
+  .grid { grid-template-columns:repeat(2,1fr); }
+  .navbar { padding:0 4%; }
+  .nav-links { gap:14px; }
+}
+
+@media(max-width:560px) {
+  .grid { grid-template-columns:1fr; }
+  .hero { padding-top:75px; }
+  .hero h1 { letter-spacing:-1.5px; }
+  .stats { padding:20px 5px; }
+  .stat h2 { font-size:23px; }
+  .stat p { font-size:9px; }
+  .nav-links a:not(.nav-btn) { display:none; }
+  .section h2 { font-size:26px; }
+  .cta { margin-left:15px; margin-right:15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon">&lt;/&gt;</div>
+    JavaScript<span class="gradient">Lab.</span>
+  </a>
+
+  <nav class="nav-links">
+    <a href="#">Home</a>
+    <a href="#assignments">Assignments</a>
+    <a href="#progress">Progress</a>
+    <a class="nav-btn" href="#assignments">Explore</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="tag"><span></span> STUDENT PROJECT PORTAL · 2026</div>
+
+  <h1>
+    Learn. Code.<br>
+    <span class="gradient">Build Something.</span>
+  </h1>
+
+  <p>
+    Welcome to my JavaScript Assignment Portal.
+    Explore practical coding assignments, learn new concepts
+    and improve your web development skills one project at a time.
+  </p>
+
+  <div class="hero-buttons">
+    <a href="#assignments" class="btn btn-primary">
+      Explore Assignments →
+    </a>
+    <a href="Pradeepsinghkhangarot.pdf"
+       target="_blank" class="btn btn-secondary">
+      View My PDF ↗
+    </a>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <h2>13+</h2>
+      <p>Assignments</p>
+    </div>
+    <div class="stat">
+      <h2>01</h2>
+      <p>Learning Journey</p>
+    </div>
+    <div class="stat">
+      <h2>100%</h2>
+      <p>Learning Focus</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="assignments">
+
+  <div class="section-top">
+    <div>
+      <div class="section-label">MY WORKSPACE</div>
+      <h2>Explore Assignments<span class="gradient">.</span></h2>
+      <p class="section-desc">
+        Select any assignment to view its practical implementation.
+      </p>
+    </div>
+
+    <input
+      class="search-box"
+      type="search"
+      id="search"
+      placeholder="⌕ Search assignments..."
+      aria-label="Search assignments"
+    >
+  </div>
+
+  <div class="toolbar">
+    <button class="filter active" data-filter="all">All Projects</button>
+    <button class="filter" data-filter="completed">Completed</button>
+    <button class="filter" data-filter="pending">Pending</button>
+  </div>
+
+  <div class="grid" id="assignmentGrid"></div>
+
+  <div class="empty" id="empty">
+    No matching assignments found.
+  </div>
+
+  <div class="progress-panel" id="progress">
+    <div class="progress-head">
+      <strong>Learning Progress</strong>
+      <span id="progressText">0 / 13 Completed</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="cta">
+  <h2>Keep Learning. Keep Building.</h2>
+  <p>Every line of code takes you one step closer to becoming a better developer.</p>
+  <a href="#assignments" class="btn btn-primary">
+    Start Exploring →
+  </a>
+</section>
+
+<footer>
+  <div>© 2026 <strong>JavaScript Lab</strong>. All Rights Reserved.</div>
+  <div>Designed & Developed with ♥ by <strong>Pradeep Singh</strong></div>
+</footer>
+
+<script>
+const assignments = Array.from({length:13}, (_,i) => ({
+  id:i+1,
+  title:`JavaScript Assignment ${i+1}`,
+  description:`Explore practical JavaScript concepts and coding implementation in Assignment ${i+1}.`,
+  file:`Assignments/Assignment_${i+1}.html`
+}));
+
+const grid = document.getElementById("assignmentGrid");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+
+let completed = JSON.parse(
+  localStorage.getItem("jsCompleted") || "[]"
+);
+
+let currentFilter = "all";
+
+function updateProgress() {
+  const count = completed.length;
+  const percent = (count / assignments.length) * 100;
+
+  document.getElementById("progressText").textContent =
+    `${count} / 13 Completed`;
+
+  document.getElementById("progressFill").style.width =
+    percent + "%";
+}
+
+function renderAssignments() {
+  const query = search.value.toLowerCase().trim();
+
+  const filtered = assignments.filter(item => {
+    const isDone = completed.includes(item.id);
+
+    const matchesSearch =
+      item.title.toLowerCase().includes(query) ||
+      String(item.id).includes(query);
+
+    const matchesFilter =
+      currentFilter === "all" ||
+      (currentFilter === "completed" && isDone) ||
+      (currentFilter === "pending" && !isDone);
+
+    return matchesSearch && matchesFilter;
+  });
+
+  grid.innerHTML = filtered.map(item => {
+    const isDone = completed.includes(item.id);
+
+    return `
+      <article class="assignment">
+        <div class="card-top">
+          <span class="number">
+            ASSIGNMENT ${String(item.id).padStart(2,"0")}
+          </span>
+          <span class="status">
+            ${isDone ? "● Completed" : "● Available"}
+          </span>
+        </div>
+
+        <h3>${item.title}</h3>
+        <p>${item.description}</p>
+
+        <div class="card-bottom">
+          <a class="open-link"
+             href="${item.file}">
+             Open Assignment ↗
+          </a>
+
+          <button class="mark-btn ${isDone ? "done" : ""}"
+            onclick="toggleComplete(${item.id})">
+            ${isDone ? "✓ Done" : "Mark Done"}
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  empty.style.display = filtered.length ? "none" : "block";
+  updateProgress();
+}
+
+function toggleComplete(id) {
+  if (completed.includes(id)) {
+    completed = completed.filter(item => item !== id);
+  } else {
+    completed.push(id);
+  }
+
+  localStorage.setItem("jsCompleted", JSON.stringify(completed));
+  renderAssignments();
+}
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(btn =>
+      btn.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    currentFilter = button.dataset.filter;
+    renderAssignments();
+  });
+});
+
+search.addEventListener("input", renderAssignments);
+
+renderAssignments();
+</script>
+
+</body>
+</html>
